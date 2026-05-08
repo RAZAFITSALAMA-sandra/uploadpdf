@@ -7,7 +7,11 @@ const lessonRoutes = require('./routes/lessons');
 const app = express();
 connectDB();
 
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+}));
+
 app.use(express.json());
 
 app.get('/', (req, res) => res.json({ message: '🎓 API UploadPDF en ligne !' }));
